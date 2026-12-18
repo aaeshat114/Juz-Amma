@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Juz Amma Quiz</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#072349">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Juz Amma">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e4edf8;--card:rgba(255,255,255,.72);--ink:#13294b;--mut:#5f7390;--line:rgba(40,70,110,.15);--acc:#c8502a;--accb:rgba(200,80,42,.1);--ok:#2a8556;--okb:rgba(42,133,86,.13);--bad:#c2432f;--badb:rgba(194,67,47,.11);--hd:#c8502a;--onacc:#fff;--track:rgba(19,41,75,.09);--segon:#fff;--ui:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;--bgi:linear-gradient(180deg,#fff0e0 0%,#fbf3ea 42%,#e4edf8 100%);--stars:radial-gradient(circle at 90% -4%,rgba(255,170,115,.55),rgba(255,170,115,0) 46%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#072349;--card:rgba(255,255,255,.05);--ink:#eef3fb;--mut:#8aa1bd;--line:rgba(160,190,230,.2);--acc:#ffb48a;--accb:rgba(255,180,138,.14);--ok:#86dcaa;--okb:rgba(134,220,170,.14);--bad:#ff9d8c;--badb:rgba(255,130,110,.15);--hd:#ffb48a;--segon:rgba(255,180,138,.2);--ring:inset 0 0 0 1.5px #ffb48a;--ui:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;--bgi:linear-gradient(180deg,#021529 0%,#072349 100%);--stars:radial-gradient(1.5px 1.5px at 8% 5%,rgba(255,255,255,0.8),transparent),radial-gradient(1px 1px at 22% 12%,rgba(255,255,255,0.6),transparent),radial-gradient(2px 2px at 41% 4%,rgba(255,255,255,0.7),transparent),radial-gradient(1px 1px at 58% 9%,rgba(255,255,255,0.5),transparent),radial-gradient(1.5px 1.5px at 76% 3%,rgba(255,255,255,0.8),transparent),radial-gradient(1px 1px at 90% 14%,rgba(255,255,255,0.6),transparent),radial-gradient(1px 1px at 14% 26%,rgba(255,255,255,0.5),transparent),radial-gradient(1.5px 1.5px at 33% 31%,rgba(255,255,255,0.6),transparent),radial-gradient(1px 1px at 52% 24%,rgba(255,255,255,0.4),transparent),radial-gradient(2px 2px at 68% 29%,rgba(255,255,255,0.6),transparent),radial-gradient(1px 1px at 84% 36%,rgba(255,255,255,0.5),transparent),radial-gradient(1.5px 1.5px at 6% 47%,rgba(255,255,255,0.5),transparent),radial-gradient(1px 1px at 27% 55%,rgba(255,255,255,0.4),transparent),radial-gradient(1px 1px at 47% 49%,rgba(255,255,255,0.5),transparent),radial-gradient(1.5px 1.5px at 71% 58%,rgba(255,255,255,0.4),transparent),radial-gradient(1px 1px at 93% 52%,rgba(255,255,255,0.5),transparent),radial-gradient(1px 1px at 18% 72%,rgba(255,255,255,0.35),transparent),radial-gradient(1.5px 1.5px at 38% 80%,rgba(255,255,255,0.4),transparent),radial-gradient(1px 1px at 62% 74%,rgba(255,255,255,0.35),transparent),radial-gradient(1px 1px at 81% 86%,rgba(255,255,255,0.4),transparent),radial-gradient(1.5px 1.5px at 11% 92%,rgba(255,255,255,0.4),transparent),radial-gradient(1px 1px at 55% 95%,rgba(255,255,255,0.35),transparent)}}
+:root[data-theme="dark"]{--bg:#072349;--card:rgba(255,255,255,.05);--ink:#eef3fb;--mut:#8aa1bd;--line:rgba(160,190,230,.2);--acc:#ffb48a;--accb:rgba(255,180,138,.14);--ok:#86dcaa;--okb:rgba(134,220,170,.14);--bad:#ff9d8c;--badb:rgba(255,130,110,.15);--hd:#ffb48a;--segon:rgba(255,180,138,.2);--ring:inset 0 0 0 1.5px #ffb48a;--ui:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;--bgi:linear-gradient(180deg,#021529 0%,#072349 100%);--stars:radial-gradient(1.5px 1.5px at 8% 5%,rgba(255,255,255,0.8),transparent),radial-gradient(1px 1px at 22% 12%,rgba(255,255,255,0.6),transparent),radial-gradient(2px 2px at 41% 4%,rgba(255,255,255,0.7),transparent),radial-gradient(1px 1px at 58% 9%,rgba(255,255,255,0.5),transparent),radial-gradient(1.5px 1.5px at 76% 3%,rgba(255,255,255,0.8),transparent),radial-gradient(1px 1px at 90% 14%,rgba(255,255,255,0.6),transparent),radial-gradient(1px 1px at 14% 26%,rgba(255,255,255,0.5),transparent),radial-gradient(1.5px 1.5px at 33% 31%,rgba(255,255,255,0.6),transparent),radial-gradient(1px 1px at 52% 24%,rgba(255,255,255,0.4),transparent),radial-gradient(2px 2px at 68% 29%,rgba(255,255,255,0.6),transparent),radial-gradient(1px 1px at 84% 36%,rgba(255,255,255,0.5),transparent),radial-gradient(1.5px 1.5px at 6% 47%,rgba(255,255,255,0.5),transparent),radial-gradient(1px 1px at 27% 55%,rgba(255,255,255,0.4),transparent),radial-gradient(1px 1px at 47% 49%,rgba(255,255,255,0.5),transparent),radial-gradient(1.5px 1.5px at 71% 58%,rgba(255,255,255,0.4),transparent),radial-gradient(1px 1px at 93% 52%,rgba(255,255,255,0.5),transparent),radial-gradient(1px 1px at 18% 72%,rgba(255,255,255,0.35),transparent),radial-gradient(1.5px 1.5px at 38% 80%,rgba(255,255,255,0.4),transparent),radial-gradient(1px 1px at 62% 74%,rgba(255,255,255,0.35),transparent),radial-gradient(1px 1px at 81% 86%,rgba(255,255,255,0.4),transparent),radial-gradient(1.5px 1.5px at 11% 92%,rgba(255,255,255,0.4),transparent),radial-gradient(1px 1px at 55% 95%,rgba(255,255,255,0.35),transparent)}
+*{box-sizing:border-box}
+body{margin:0;-webkit-tap-highlight-color:transparent;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5;font-family:var(--ui,system-ui,-apple-system,"Segoe UI",sans-serif)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--stars,none),var(--bgi,none)}
+.w{max-width:560px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:24px;margin:8px 0 4px}h2{margin:4px 0;font-size:26px}
+.m{color:var(--mut);font-size:14px;margin:6px 0}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;width:100%;text-align:left;margin:6px 0;min-height:48px;transition:background .15s,border-color .15s,transform .1s}
+button:active:not(:disabled){transform:scale(.985)}
+button:disabled{opacity:.45;cursor:default}
+button.p{background:var(--acc);color:var(--onacc,var(--bg));border-color:var(--acc);text-align:center;font-weight:600;margin-top:14px}
+button.g{width:auto;text-align:center;padding:8px 14px;margin:6px 6px 6px 0;min-height:40px}
+.big small{display:block;color:var(--mut);font-size:14px}
+.ar{font-family:"Amiri Quran","Scheherazade New","Noto Naskh Arabic",serif;direction:rtl;text-align:right;font-size:clamp(24px,6.8vw,30px);line-height:2.1}
+.opt small{display:block;direction:ltr;text-align:left;font:13px system-ui,sans-serif;color:var(--mut);line-height:1.3}
+.opt b{display:inline-block;min-width:1.5em}
+.row{display:flex;gap:8px;align-items:stretch}
+.row .pl{flex:none;width:56px;padding:0;margin:6px 0;text-align:center}
+.row .opt{flex:1}
+.ok{background:var(--okb);border-color:var(--ok)}.no{background:var(--badb);border-color:var(--bad)}
+.top{display:flex;justify-content:space-between;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{width:auto;margin:0;padding:6px 10px;font-size:13px}
+.on{background:var(--accb);border-color:var(--acc)}
+.bar{height:5px;background:var(--track,var(--line));border-radius:3px;overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%}
+.bar.l{height:10px;border-radius:5px;margin:4px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.tile{width:auto;margin:0;padding:6px 5px;text-align:center;font-size:13px;border-radius:10px}
+.tile.off{opacity:.5;border-style:dashed}
+.rw{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:6px 12px 6px 6px;margin:6px 0}
+.rw .hd{flex:none;font-size:24px;line-height:1;padding:12px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;color:var(--mut)}
+.rw .pl{flex:none;width:44px;padding:8px 0;margin:0;text-align:center}
+.rw b{flex:none}
+.rw .bd{flex:1;min-width:0}
+.rw small{display:block;direction:ltr;text-align:left;font:13px system-ui,sans-serif;color:var(--mut);line-height:1.3}
+.rw.lift{position:relative;z-index:2;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.chips button{min-height:36px}
+.tile{min-height:0}
+h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--hd,var(--mut));margin:22px 4px 6px;font-weight:600}
+h3 .m{text-transform:none;letter-spacing:0;font-weight:400;margin-left:6px}
+.pill{font-size:13px;background:var(--accb);padding:4px 12px;border-radius:999px}
+.seg{display:flex;background:var(--track,var(--line));border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;width:auto;margin:0;min-height:40px;padding:8px 6px;text-align:center;border:0;background:transparent;border-radius:10px;font-size:15px}
+.seg button.on{background:var(--segon,var(--card));box-shadow:var(--ring,0 1px 3px rgba(0,0,0,.15));font-weight:600}
+.big{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px;margin:10px 0}
+.big i,.sum i{font-style:normal;color:var(--mut);font-size:24px;line-height:1}
+.sum{display:block;width:100%}
+.sp{display:flex;justify-content:space-between;align-items:center}
+.act{position:sticky;bottom:0;padding:18px 0 calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,transparent,var(--bg) 18px)}
+.act .p{margin:0}
+.res{padding:8px 12px;border-radius:12px;border-width:1px;border-style:solid;font-weight:600;font-size:15px;margin:0 0 8px}
+.res.ok{background:linear-gradient(var(--okb),var(--okb)),var(--bg)}
+.res.no{background:linear-gradient(var(--badb),var(--badb)),var(--bg)}
+.live{background:var(--accb);border-color:var(--acc)}
+.in{animation:in .22s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.in{animation:none}button{transition:none}}
+a{color:var(--acc)}
+/* Light theme (scoped so the dark theme is untouched) */
+:root[data-theme="light"]{--bg:#edf2f1;--card:#ffffff;--ink:#1b2a2a;--mut:#5f7473;--line:#e0eae8;--acc:#14a8a3;--accb:#d9f1ef;--ok:#2a9a47;--okb:#2a9a47;--bad:#e5484d;--badb:#e5484d;--hd:#0d8a86;--track:#dbe7e5;--segon:#fff;--ring:0 1px 3px rgba(20,60,58,.2);--bgi:none;--stars:none}
+:root[data-theme="light"] .c{border-radius:22px;box-shadow:0 2px 10px rgba(20,60,58,.08)}
+:root[data-theme="light"] button{border-radius:18px}
+:root[data-theme="light"] button.p,:root[data-theme="light"] button.g{border-radius:999px}
+:root[data-theme="light"] .chips button{border-radius:999px;padding:6px 12px}
+:root[data-theme="light"] .chips button.on{background:#14a8a3;color:#fff}
+:root[data-theme="light"] .tile{border-radius:10px}
+:root[data-theme="light"] .seg button{border-radius:10px}
+:root[data-theme="light"] .rw{border-radius:18px}
+:root[data-theme="light"] .rw.lift{box-shadow:0 8px 22px rgba(20,60,58,.22)}
+:root[data-theme="light"] .ok,:root[data-theme="light"] .no,:root[data-theme="light"] .ok small,:root[data-theme="light"] .no small,:root[data-theme="light"] .rw.ok small,:root[data-theme="light"] .rw.no small{color:#fff}
+:root[data-theme="light"] h1{color:#0d8a86}
+@media (prefers-color-scheme:light){
+:root:not([data-theme="dark"]){--bg:#edf2f1;--card:#ffffff;--ink:#1b2a2a;--mut:#5f7473;--line:#e0eae8;--acc:#14a8a3;--accb:#d9f1ef;--ok:#2a9a47;--okb:#2a9a47;--bad:#e5484d;--badb:#e5484d;--hd:#0d8a86;--track:#dbe7e5;--segon:#fff;--ring:0 1px 3px rgba(20,60,58,.2);--bgi:none;--stars:none}
+:root:not([data-theme="dark"]) .c{border-radius:22px;box-shadow:0 2px 10px rgba(20,60,58,.08)}
+:root:not([data-theme="dark"]) button{border-radius:18px}
+:root:not([data-theme="dark"]) button.p,:root:not([data-theme="dark"]) button.g{border-radius:999px}
+:root:not([data-theme="dark"]) .chips button{border-radius:999px;padding:6px 12px}
+:root:not([data-theme="dark"]) .chips button.on{background:#14a8a3;color:#fff}
+:root:not([data-theme="dark"]) .tile{border-radius:10px}
+:root:not([data-theme="dark"]) .seg button{border-radius:10px}
+:root:not([data-theme="dark"]) .rw{border-radius:18px}
+:root:not([data-theme="dark"]) .rw.lift{box-shadow:0 8px 22px rgba(20,60,58,.22)}
+:root:not([data-theme="dark"]) .ok,:root:not([data-theme="dark"]) .no,:root:not([data-theme="dark"]) .ok small,:root:not([data-theme="dark"]) .no small,:root:not([data-theme="dark"]) .rw.ok small,:root:not([data-theme="dark"]) .rw.no small{color:#fff}
+:root:not([data-theme="dark"]) h1{color:#0d8a86}
+}
+</style>
+</head>
+<body>
+<div class="w" id="app"></div>
+<script>
+/* Folder layout (all next to this index.html):
+   quran-uthmani.txt         Tanzil Uthmani text with aya numbers
+   000_versebyverse/         EveryAyah files like 078001.mp3 */
+const TEXT_FILE='quran-uthmani.txt';
+const AUDIO_DIR='000_versebyverse/';
+
+const NAMES=['An-Naba’','An-Nazi’at','‘Abasa','At-Takwir','Al-Infitar','Al-Mutaffifin','Al-Inshiqaq','Al-Buruj','At-Tariq','Al-A’la','Al-Ghashiyah','Al-Fajr','Al-Balad','Ash-Shams','Al-Layl','Ad-Duha','Ash-Sharh','At-Tin','Al-‘Alaq','Al-Qadr','Al-Bayyinah','Az-Zalzalah','Al-‘Adiyat','Al-Qari’ah','At-Takathur','Al-‘Asr','Al-Humazah','Al-Fil','Quraysh','Al-Ma’un','Al-Kawthar','Al-Kafirun','An-Nasr','Al-Masad','Al-Ikhlas','Al-Falaq','An-Nas'];
+const $=q=>document.querySelector(q),pad=n=>String(n).padStart(3,'0'),rnd=n=>Math.floor(Math.random()*n),
+shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const S={text:null,view:'home',msg:'',pm:ls.get('pm','mixed'),
+sel:new Set(ls.get('sel',NAMES.map((_,i)=>i+78))),ok:0,n:0,streak:0,q:null,ans:null,mode:'ayah'};
+let miss=ls.get('miss',{});
+const AY=[40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+/* Progress: per surah and tracker (a = ayah practice, o = surah order): n answers, e = recent accuracy, t = last time */
+const T=ls.get('trk',{});T.a=T.a||{};T.o=T.o||{};
+const st=(k,s)=>{const m=T[k][s];return m?m.e*Math.min(1,m.n/6):0};
+const col=v=>`hsl(${Math.round(v*125)} 55% 45%)`;
+function track(q,ok,pos){const g=(k,s,v)=>{const m=T[k][s]||(T[k][s]={n:0,e:0,t:0});m.e=m.n?m.e+(v-m.e)*.25:v;m.n++;m.t=Date.now()},v=ok?1:0;
+ if(q.t==='or'){g('o',q.x,v);g('o',q.c[0],v)}
+ else if(q.t==='so')q.arr.forEach((idx,p)=>g('o',q.items[idx][0],pos[p]?1:0));
+ else g('a',q.s,v);
+ ls.set('trk',T)}
+const TX=(s,k)=>S.text[s][k];
+
+let au,pb;
+const note=t=>{const n=$('#nt');if(n)n.textContent=t};
+function play(s,k,btn){try{au&&au.pause();pb&&pb.classList.remove('live');pb=btn||null;
+ const a=au=new Audio(AUDIO_DIR+pad(s)+pad(k)+'.mp3'),off=()=>{if(au===a&&pb)pb.classList.remove('live')};
+ pb&&pb.classList.add('live');a.onended=off;
+ a.onerror=()=>{note('Couldn’t load the audio for this ayah. Check the audio folder name.');off()};
+ note('');a.play().catch(off)}catch(e){}}
+
+const norm=s=>s.replace(/[\u0640\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').replace(/\u0671/g,'\u0627');
+const bis=t=>{const w=t.split(' ');return w.length>4&&norm(w.slice(0,4).join(' '))==='بسم الله الرحمن الرحيم'?w.slice(4).join(' '):t};
+
+async function loadText(){
+ try{const r=await fetch(TEXT_FILE);if(!r.ok)throw 0;const o={};
+  for(const l of(await r.text()).split(/\r?\n/)){const m=/^(\d+)\|(\d+)\|(.+)$/.exec(l.trim());if(m&&+m[1]>=78)(o[m[1]]=o[m[1]]||[])[+m[2]]=m[3]}
+  if(Object.keys(o).length<37)throw 1;
+  for(const s in o)if(o[s][1])o[s][1]=bis(o[s][1]);
+  S.text=o}
+ catch(e){S.msg=`Couldn’t read ${TEXT_FILE} from the app folder. It must sit next to index.html and be Tanzil’s Uthmani text with verse numbers.`}
+ render()}
+
+function wpick(a,key){const w=a.map(x=>1+3*(miss[key(x)]||0));let r=Math.random()*w.reduce((p,q)=>p+q,0);
+ for(let i=0;i<a.length;i++){r-=w[i];if(r<=0)return a[i]}return a[a.length-1]}
+
+/* n wrong ayahs for surah s: same surah first (skipping indices in ex and texts in avoid), then other surahs */
+function distract(s,ex,n,avoid){
+ const o=[],seen=new Set(avoid),a=S.text[s];
+ const take=x=>{const t=TX(x[0],x[1]);if(!seen.has(t)){seen.add(t);o.push(x)}};
+ for(const j of shuf([...Array(a.length-1)].map((_,i)=>i+1)))if(o.length<n&&!ex.includes(j))take([s,j]);
+ const ks=Object.keys(S.text);
+ for(let t=0;o.length<n&&t<400;t++){const r=+ks[rnd(ks.length)],b=S.text[r];if(r!==s)take([r,1+rnd(b.length-1)])}
+ return o}
+
+/* dir 1 = what comes next, -1 = what comes before */
+function stepQ(dir){
+ const c=[];
+ for(const s of S.sel){const a=S.text&&S.text[s];if(!a)continue;
+  for(let p=1;p<a.length;p++){const k=p+dir;if(k>=1&&k<a.length)c.push([s,p])}}
+ if(!c.length)return null;
+ const [s,p]=wpick(c,x=>(dir>0?'n':'p')+x),k=p+dir,
+ o=distract(s,[p,k],3,[TX(s,p),TX(s,k)]);
+ return{t:dir>0?'nx':'pv',s,p:[s,p],c:[s,k],key:(dir>0?'n':'p')+[s,p],opts:shuf([[s,k],...o])}}
+
+/* which of 4 ayahs does not belong in surah s */
+function oddQ(){
+ const c=[...S.sel].filter(s=>S.text&&S.text[s]);
+ if(!c.length)return null;
+ const s=wpick(c,x=>'x'+x),a=S.text[s],own=[];
+ for(let j=1;j<a.length;j++)own.push(j);
+ const ownT=new Set(own.map(j=>a[j])),seen=new Set(),o=[];
+ for(const j of shuf(own))if(o.length<3&&!seen.has(a[j])){seen.add(a[j]);o.push([s,j])}
+ const oth=[...S.sel].filter(r=>r!==s&&S.text[r]),
+ pool=oth.length?oth:Object.keys(S.text).map(Number).filter(r=>r!==s);
+ let odd=null;
+ for(let t=0;t<300&&!odd;t++){const r=pool[rnd(pool.length)],j=1+rnd(S.text[r].length-1);if(!ownT.has(S.text[r][j]))odd=[r,j]}
+ return{t:'od',s,c:odd,key:'x'+s,opts:shuf([...o,odd])}}
+
+/* arrange questions: q.items are in the correct order, q.arr is the order currently shown */
+function mkArr(q){let a;do{a=shuf(q.items.map((_,i)=>i))}while(a.every((v,i)=>v===i));q.arr=a;return q}
+
+function arQ(){
+ const c=[...S.sel].filter(s=>S.text&&S.text[s]);if(!c.length)return null;
+ const s=wpick(c,x=>'r'+x),a=S.text[s],n=a.length-1;
+ for(let t=0;t<30;t++){const L=Math.min(n,3+rnd(2)),a0=1+rnd(n-L+1),items=[];
+  for(let j=0;j<L;j++)items.push([s,a0+j]);
+  if(new Set(items.map(o=>TX(o[0],o[1]))).size===L||t===29)return mkArr({t:'ar',s,items,key:'r'+[s,a0]})}}
+
+function soQ(){
+ const v=[...S.sel].sort((a,b)=>a-b);if(v.length<2)return null;
+ const r=[];for(let z=v[0];z<=v[v.length-1];z++)r.push(z);
+ if(r.length<3)return null;
+ const z=shuf(r).slice(0,Math.min(4,r.length)).sort((a,b)=>a-b);
+ return mkArr({t:'so',items:z.map(x=>[x,1]),key:'s'+z[0]})}
+
+function ayahQ(){const r=Math.random();return(r<.25?stepQ(1):r<.5?stepQ(-1):r<.75?oddQ():arQ())||stepQ(1)}
+function surahQ(){return(Math.random()<.6?ordQ():soQ())||ordQ()}
+
+/* order questions cover the range from the lowest to the highest selected surah */
+function ordQ(){
+ const v=[...S.sel].sort((a,b)=>a-b);if(v.length<2)return null;
+ const lo=v[0],hi=v[v.length-1],c=[];
+ for(let s=lo;s<=hi;s++){if(s<hi)c.push([s,1]);if(s>lo)c.push([s,-1])}
+ const [x,d]=wpick(c,u=>'o'+u),y=x+d,inr=z=>z>=lo&&z<=hi,all=[];
+ for(let z=78;z<=114;z++)if(z!==x&&z!==y)all.push(z);
+ const g=[all.filter(z=>inr(z)&&Math.abs(z-y)<=6),all.filter(z=>inr(z)&&Math.abs(z-y)>6),all.filter(z=>!inr(z)&&Math.abs(z-y)<=6)],o=[];
+ for(const a of g)for(const z of shuf(a))if(o.length<3)o.push(z);
+ return{t:'or',x,d,p:[x,1],c:[y,1],key:'o'+[x,d],opts:shuf([[y,1],...o.map(z=>[z,1])])}}
+
+function sumry(){const sel=[...S.sel],tot=AY.reduce((p,q)=>p+q,0),ma=sel.reduce((p,s)=>p+AY[s-78],0),
+ A=ma?sel.reduce((p,s)=>p+AY[s-78]*st('a',s),0)/ma:0,O=sel.length?sel.reduce((p,s)=>p+st('o',s),0)/sel.length:0;
+ return{n:sel.length,ma,tot,v:(A+O)/2,has:sel.some(s=>T.a[s]||T.o[s])}}
+
+function home(){
+ const pm=(v,t)=>`<button class="${S.pm===v?'on':''}" data-a="pm" data-v="${v}">${t}</button>`,
+ hint={text:'Arabic text only, no audio.',audio:'Audio only: you hear the question and the answers.',mixed:'Each question is randomly text or audio.'}[S.pm],u=sumry(),
+ card=u.n?`<button class="c sum" data-a="view" data-v="prog"><div class="top"><span><b>${u.n}</b> of 37 surahs · <b>${u.ma}</b> of ${u.tot} ayahs</span><i>›</i></div><div class="bar l"><i style="width:${u.v*100}%;background:${col(u.v)}"></i></div><div class="m">${u.has?`Overall strength ${Math.round(u.v*100)}%. Tap for details.`:'Practice to start tracking your strength.'}</div></button>`
+ :`<button class="c sum" data-a="view" data-v="setup"><div class="top"><b>Choose the surahs you have memorized</b><i>›</i></div><div class="m">Opens Settings.</div></button>`;
+ return `<h1>Juz Amma quiz</h1><p class="m">Practice starting from the middle of a surah, and the order of the surahs.</p>
+${S.msg?`<p class="c">${S.msg}</p>`:''}${card}
+<p class="m">Question style</p><div class="seg">${pm('text','Text only')}${pm('audio','Audio only')}${pm('mixed','Mixed')}</div><p class="m">${hint}</p>
+<button class="big" data-a="go" data-m="ayah" ${S.text?'':'disabled'}><span><b>Ayah practice</b><small>What comes next, what comes before, which ayah doesn’t belong, or put ayahs in order.</small></span><i>›</i></button>
+<button class="big" data-a="go" data-m="ord"><span><b>Surah order</b><small>Which surah comes right before or after, or put surahs in order.</small></span><i>›</i></button>
+<button class="g" data-a="view" data-v="setup">Settings</button>`}
+
+function promptHTML(){const q=S.q,d=S.ans!=null,rv=!q.aud||d,
+ rp=q.p?`<button class="g" data-a="play" data-s="${q.p[0]}" data-k="${q.p[1]}">▶ Replay</button>`:'';
+ if(q.t==='nx'||q.t==='pv')
+  return `<div class="c"><div class="m">${NAMES[q.s-78]} · ayah ${q.p[1]}</div>${rv?`<div class="ar">${TX(q.p[0],q.p[1])}</div>`:'<p>Listen.</p>'}${q.aud?rp:''}</div><p class="m">${q.t==='nx'?'What comes next?':'What comes before?'}</p>`;
+ if(q.t==='od')
+  return `<div class="c"><h2>${NAMES[q.s-78]}</h2><p>Which ayah doesn’t belong in this surah?</p></div>`;
+ if(q.t==='ar')return `<div class="c"><h2>${NAMES[q.s-78]}</h2><p>Arrange these ayahs in the order they appear. Drag ≡ to move them.</p></div>`;
+ if(q.t==='so')return `<div class="c"><p>Arrange these surahs in the order they appear in the Quran, first at the top. Drag ≡ to move them.</p></div>`;
+ return `<div class="c"><div class="m">Which surah comes right ${q.d>0?'after':'before'}${q.aud&&!d?' the one you hear?':':'}</div>${rv?`<h2>${NAMES[q.x-78]}</h2>`:''}${!q.aud&&S.text?`<div class="ar">${S.text[q.x][1]}</div>`:''}${q.aud?rp:''}</div>`}
+
+function optHTML(o,i){const q=S.q,d=S.ans!=null,rv=!q.aud||d,ord=q.t==='or',L='ABCD'[i],
+ cls=d?(o[0]===q.c[0]&&o[1]===q.c[1]?'ok':i===S.ans?'no':''):'',
+ body=(q.aud?`<b>${L}</b> `:'')+(rv?(ord?NAMES[o[0]-78]:`<div class="ar">${TX(o[0],o[1])}</div>`):'')+(d?`<small>${ord?'surah '+o[0]:NAMES[o[0]-78]+' · ayah '+o[1]}</small>`:''),
+ b=`<button class="opt ${cls}" data-a="pick" data-i="${i}">${body}</button>`;
+ return q.aud?`<div class="row"><button class="g pl" data-a="play" data-s="${o[0]}" data-k="${o[1]}" aria-label="Play option ${L}">▶</button>${b}</div>`:b}
+
+function rowHTML(idx,pos){const q=S.q,o=q.items[idx],d=S.ans!=null,rv=!q.aud||d,so=q.t==='so',L='ABCD'[idx],cls=d?(idx===pos?'ok':'no'):'';
+ return `<div class="rw ${cls}" data-i="${idx}">${d?'':'<span class="hd">≡</span>'}${q.aud?`<button class="g pl" data-a="play" data-s="${o[0]}" data-k="${o[1]}" aria-label="Play ${L}">▶</button><b>${L}</b>`:''}<div class="bd">${rv?(so?NAMES[o[0]-78]:`<div class="ar">${TX(o[0],o[1])}</div>`):''}${d?`<small>${so?'surah '+o[0]:NAMES[o[0]-78]+' · ayah '+o[1]}</small>`:''}</div></div>`}
+
+function quiz(){const q=S.q,d=S.ans!=null;
+ let h=`<div class="${S.fresh?'in':''}"><div class="top"><button class="g" data-a="view" data-v="home">← Back</button><span class="pill">${S.ok} of ${S.n} right${S.streak>1?` · streak ${S.streak}`:''}</span></div>`;
+ S.fresh=false;
+ h+=promptHTML()+(q.arr?`<div>${q.arr.map((idx,pos)=>rowHTML(idx,pos)).join('')}</div>`:q.opts.map(optHTML).join(''));
+ if(d&&q.t==='or')h+=`<p>${NAMES[q.x-78]} is surah ${q.x}, and ${NAMES[q.c[0]-78]} is surah ${q.c[0]}.</p>`;
+ h+='<div class="m" id="nt"></div><div class="act">';
+ if(d){const k=q.arr?q.arr.filter((i,p)=>i===p).length:0,o=q.opts&&q.opts[S.ans],ok=q.arr?k===q.arr.length:o[0]===q.c[0]&&o[1]===q.c[1];
+  h+=`<div class="res ${ok?'ok':'no'}">${ok?'Correct':q.arr?`${k} of ${q.arr.length} in the right place`:'Not quite. The right answer is highlighted.'}</div><button class="p" data-a="next">Next</button>`}
+ else if(q.arr)h+='<button class="p" data-a="check">Check order</button>';
+ return h+'</div></div>'}
+
+function prog(){
+ const sel=[...S.sel].sort((a,b)=>a-b),tot=AY.reduce((p,q)=>p+q,0),ma=sel.reduce((p,s)=>p+AY[s-78],0),
+ A=ma?sel.reduce((p,s)=>p+AY[s-78]*st('a',s),0)/ma:0,
+ O=sel.length?sel.reduce((p,s)=>p+st('o',s),0)/sel.length:0,
+ has=k=>sel.some(s=>T[k][s]),
+ lab=(v,h)=>!h?'not practiced yet':v>=.9?'very strong':v>=.7?'strong':v>=.4?'fair':'weak',
+ meter=(t,v,h)=>`<div class="m">${t}: <b>${Math.round(v*100)}%</b> · ${lab(v,h)}</div><div class="bar l"><i style="width:${v*100}%;background:${col(v)}"></i></div>`,
+ pct=(k,s)=>T[k][s]?Math.round(st(k,s)*100)+'%':'–',
+ tile=s=>{const a=st('a',s),o=st('o',s);
+  return `<button class="tile ${S.sel.has(s)?'':'off'} ${S.det===s?'on':''}" data-a="det" data-s="${s}"><div>${s}</div><div class="bar"><i style="width:${a*100}%;background:${col(a)}"></i></div><div class="bar"><i style="width:${o*100}%;background:${col(o)}"></i></div></button>`},
+ row=(k,t,s)=>{const m=T[k][s];return `<p>${t}: ${m?`<b>${pct(k,s)}</b> · ${m.n} answered · last ${new Date(m.t).toLocaleDateString()}`:'not practiced yet'}</p>`},
+ det=s=>s?`<div class="c"><b>${s}. ${NAMES[s-78]}</b> · ${AY[s-78]} ayahs${S.sel.has(s)?'':' · not in your memorized list'}${row('a','Ayah practice',s)}${row('o','Surah order',s)}</div>`:'<p class="m">Tap a surah to see its details.</p>',
+ wk=sel.map(s=>[s,(st('a',s)+st('o',s))/2]).sort((p,q)=>p[1]-q[1]).slice(0,5);
+ return `<div class="top"><button class="g" data-a="view" data-v="home">← Back</button></div><h1>Progress</h1>
+${sel.length?`<div class="c"><div><b>${sel.length}</b> of 37 surahs memorized · <b>${ma}</b> of ${tot} ayahs (${Math.round(ma/tot*100)}%)</div>
+<div class="bar l"><i style="width:${ma/tot*100}%;background:var(--acc)"></i></div>
+${meter('Overall strength',(A+O)/2,has('a')||has('o'))}${meter('Ayah practice',A,has('a'))}${meter('Surah order',O,has('o'))}</div>`:'<p class="c">Select the surahs you have memorized in Settings to see your progress.</p>'}
+<div class="c"><b>Juz Amma</b><p class="m">Top bar: ayah practice. Bottom bar: surah order. Fuller and greener means stronger. Dashed tiles aren’t in your memorized list.</p>
+<div class="grid">${NAMES.map((n,i)=>tile(i+78)).join('')}</div></div>
+${det(S.det)}
+${sel.length?`<div class="c"><b>Needs work</b>${wk.map(([s])=>`<div class="m">${NAMES[s-78]} · ayah practice ${pct('a',s)} · surah order ${pct('o',s)}</div>`).join('')}</div>`:''}
+<p class="m">Strength rises with correct answers and drops when you miss. It takes about 6 answers per surah to reach 100%.</p>`}
+
+function setup(){const th={auto:'Follows your phone',light:'Light',dark:'Dark'}[ls.get('th','auto')];
+ return `<div class="top"><button class="g" data-a="view" data-v="home">← Back</button></div><h1>Settings</h1>
+<h3>Appearance</h3><div class="c"><button class="sp" data-a="theme"><span>Theme</span><span class="m">${th} ›</span></button></div>
+<h3>Memorized surahs<span class="m">${S.sel.size} selected</span></h3><div class="c"><p class="m">Used by both quizzes. “Surah order” also covers every surah between your lowest and highest selection.</p>
+<div class="chips">${NAMES.map((n,i)=>`<button class="${S.sel.has(i+78)?'on':''}" data-a="chip" data-s="${i+78}">${S.sel.has(i+78)?'✓ ':''}${i+78} ${n}</button>`).join('')}</div>
+<button class="g" data-a="all">Select all</button><button class="g" data-a="none">Clear</button></div>
+<h3>Progress</h3><div class="c"><button class="${S.rs?'no':''}" data-a="reset">${S.rs?'Tap again to erase all progress':'Reset progress'}</button></div>
+<p class="m">Text: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil.net</a>. Audio: <a href="https://everyayah.com" target="_blank" rel="noopener">EveryAyah.com</a>.</p>`}
+
+function render(){$('#app').innerHTML=S.view==='quiz'?quiz():S.view==='setup'?setup():S.view==='prog'?prog():home()}
+
+const saveSel=()=>ls.set('sel',[...S.sel]);
+const act={
+ view(d){S.view=d.v;S.rs=false;render()},
+ pm(d){S.pm=d.v;ls.set('pm',d.v);render()},
+ go(d){S.mode=d.m;S.ok=S.n=S.streak=0;act.next()},
+ next(){S.ans=null;S.q=S.mode==='ayah'?ayahQ():surahQ();
+  if(!S.q){S.msg=S.mode==='ayah'?'Select at least one surah in Settings.':'Select at least two surahs in Settings.';S.view='home';render();return}
+  S.q.aud=S.pm==='audio'||(S.pm==='mixed'&&Math.random()<.5);
+  S.view='quiz';S.fresh=true;render();if(S.q.aud&&S.q.p)play(S.q.p[0],S.q.p[1],$('#app [data-a="play"]'))},
+ play(d,b){play(+d.s,+d.k,b)},
+ check(){const q=S.q;if(S.ans!=null||!q.arr)return;
+  const pos=q.arr.map((i,p)=>i===p),ok=pos.every(Boolean);
+  S.ans=0;S.n++;
+  if(ok){S.ok++;S.streak++;miss[q.key]=Math.max(0,(miss[q.key]||0)-1)}else{S.streak=0;miss[q.key]=(miss[q.key]||0)+1}
+  track(q,ok,pos);ls.set('miss',miss);render()},
+ pick(d){if(S.ans!=null)return;const q=S.q,i=+d.i,o=q.opts[i],ok=o[0]===q.c[0]&&o[1]===q.c[1];
+  S.ans=i;S.n++;track(q,ok);
+  if(ok){S.ok++;S.streak++;miss[q.key]=Math.max(0,(miss[q.key]||0)-1)}else{S.streak=0;miss[q.key]=(miss[q.key]||0)+1}
+  ls.set('miss',miss);render()},
+ chip(d){const s=+d.s;S.sel.has(s)?S.sel.delete(s):S.sel.add(s);saveSel();render()},
+ all(){NAMES.forEach((_,i)=>S.sel.add(i+78));saveSel();render()},
+ none(){S.sel.clear();saveSel();render()},
+ theme(){const o=['auto','light','dark'],t=o[(o.indexOf(ls.get('th','auto'))+1)%3];ls.set('th',t);applyTheme();render()},
+ det(d){S.det=+d.s;render()},
+ reset(){if(S.rs){T.a={};T.o={};miss={};ls.set('trk',T);ls.set('miss',miss);S.rs=false}else S.rs=true;render()}
+};
+$('#app').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&act[b.dataset.a])act[b.dataset.a](b.dataset,b)});
+$('#app').addEventListener('pointerdown',e=>{const h=e.target.closest('.hd');if(!h)return;
+ const row=h.closest('.rw'),box=row.parentNode;e.preventDefault();
+ let y0=e.clientY;row.classList.add('lift');h.setPointerCapture(e.pointerId);
+ const shift=cy=>{row.style.transform=`translateY(${cy-y0}px)`};
+ h.onpointermove=ev=>{shift(ev.clientY);
+  for(let n=0;n<8;n++){const r=row.getBoundingClientRect(),c=r.top+r.height/2,nx=row.nextElementSibling,pv=row.previousElementSibling;let t0=row.offsetTop;
+   if(nx&&c>nx.getBoundingClientRect().top+nx.offsetHeight/2)box.insertBefore(nx,row);
+   else if(pv&&c<pv.getBoundingClientRect().top+pv.offsetHeight/2)box.insertBefore(pv,row.nextSibling);
+   else break;
+   y0+=row.offsetTop-t0;shift(ev.clientY)}};
+ h.onpointerup=h.onpointercancel=()=>{row.style.transform='';row.classList.remove('lift');
+  S.q.arr=[...box.children].map(r=>+r.dataset.i);h.onpointermove=h.onpointerup=h.onpointercancel=null}});
+const syncBar=()=>{const t=ls.get('th','auto'),d=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches),m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?'#072349':'#edf2f1'};
+try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',syncBar)}catch(e){}
+const applyTheme=()=>{const t=ls.get('th','auto');t==='auto'?document.documentElement.removeAttribute('data-theme'):document.documentElement.dataset.theme=t;syncBar()};
+applyTheme();render();loadText();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
