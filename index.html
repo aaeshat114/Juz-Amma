@@ -132,12 +132,113 @@ function track(q,ok,pos){const g=(k,s,v)=>{const m=T[k][s]||(T[k][s]={n:0,e:0,t:
  ls.set('trk',T)}
 const TX=(s,k)=>S.text[s][k];
 
+let lang=ls.get('lang',/^cs/i.test(navigator.language||'')?'cs':'en');
+const PC=n=>n+(lang==='cs'?'\u00a0%':'%');
+const pl=(n,a,b,c)=>n===1?a:n>=2&&n<=4?b:c;
+const LNK=(u,n)=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`;
+const D={
+en:{
+title:'Juz Amma Quiz',h1:'Juz Amma quiz',
+sub:'Practice starting from the middle of a surah, and the order of the surahs.',
+qStyle:'Question style',tText:'Text only',tAudio:'Audio only',tMixed:'Mixed',
+hText:'Arabic text only, no audio.',hAudio:'Audio only: you hear the question and the answers.',hMixed:'Each question is randomly text or audio.',
+ayahP:'Ayah practice',ayahPd:'What comes next, what comes before, which ayah doesn’t belong, or put ayahs in order.',
+surOrd:'Surah order',surOrdd:'Which surah comes right before or after, or put surahs in order.',
+settings:'Settings',
+sumLine:(n,ma,tot)=>`<b>${n}</b> of 37 surahs · <b>${ma}</b> of ${tot} ayahs`,
+strTap:p=>`Overall strength ${p}. Tap for details.`,
+startTrack:'Practice to start tracking your strength.',
+chooseSur:'Choose the surahs you have memorized',opensSet:'Opens Settings.',
+listen:'Listen.',replay:'▶ Replay',qNext:'What comes next?',qPrev:'What comes before?',
+qOdd:'Which ayah doesn’t belong in this surah?',
+qAr:'Arrange these ayahs in the order they appear. Drag ≡ to move them.',
+qSo:'Arrange these surahs in the order they appear in the Quran, first at the top. Drag ≡ to move them.',
+qOr:(af,h)=>`Which surah comes right ${af?'after':'before'}${h?' the one you hear?':':'}`,
+aN:(n,k)=>`${n} · ayah ${k}`,sN:n=>`surah ${n}`,
+playOpt:L=>`Play option ${L}`,playL:L=>`Play ${L}`,
+back:'← Back',
+pill:(ok,n,s)=>`${ok} of ${n} right${s>1?` · streak ${s}`:''}`,
+orExp:(a,x,b,y)=>`${a} is surah ${x}, and ${b} is surah ${y}.`,
+correct:'Correct',kOf:(k,n)=>`${k} of ${n} in the right place`,notQuite:'Not quite. The right answer is highlighted.',
+next:'Next',check:'Check order',
+progress:'Progress',
+nyet:'not practiced yet',vs:'very strong',st:'strong',fair:'fair',weak:'weak',
+oStr:'Overall strength',aPr:'Ayah practice',sOr:'Surah order',
+memLine:(n,ma,tot,p)=>`<b>${n}</b> of 37 surahs memorized · <b>${ma}</b> of ${tot} ayahs (${p})`,
+rowLine:(n,d)=>`${n} answered · last ${d}`,
+detHead:(s,name,ay,sel)=>`<b>${s}. ${name}</b> · ${ay} ayahs${sel?'':' · not in your memorized list'}`,
+tapDet:'Tap a surah to see its details.',
+selFirst:'Select the surahs you have memorized in Settings to see your progress.',
+juz:'Juz Amma',
+legend:'Top bar: ayah practice. Bottom bar: surah order. Fuller and greener means stronger. Dashed tiles aren’t in your memorized list.',
+needs:'Needs work',nwLine:(name,a,o)=>`${name} · ayah practice ${a} · surah order ${o}`,
+foot:'Strength rises with correct answers and drops when you miss. It takes about 6 answers per surah to reach 100%.',
+appear:'Appearance',theme:'Theme',th_auto:'Follows your phone',th_light:'Light',th_dark:'Dark',
+language:'Language',langName:'English',
+memSur:'Memorized surahs',nSel:n=>`${n} selected`,
+memNote:'Used by both quizzes. “Surah order” also covers every surah between your lowest and highest selection.',
+selAll:'Select all',clear:'Clear',reset:'Reset progress',resetAgain:'Tap again to erase all progress',
+credits:()=>`Text: ${LNK('https://tanzil.net','Tanzil.net')}. Audio: ${LNK('https://everyayah.com','EveryAyah.com')}.`,
+audErr:'Couldn’t load the audio for this ayah. Check the audio folder name.',
+loadErr:`Couldn’t read ${TEXT_FILE} from the app folder. It must sit next to index.html and be Tanzil’s Uthmani text with verse numbers.`,
+sel1:'Select at least one surah in Settings.',sel2:'Select at least two surahs in Settings.'
+},
+cs:{
+title:'Kvíz Džuz Amma',h1:'Kvíz Džuz Amma',
+sub:'Trénink začínání uprostřed súry a pořadí súr.',
+qStyle:'Styl otázek',tText:'Pouze text',tAudio:'Pouze zvuk',tMixed:'Smíšené',
+hText:'Pouze arabský text, bez zvuku.',hAudio:'Pouze zvuk: otázku i odpovědi slyšíte.',hMixed:'Každá otázka je náhodně textová nebo zvuková.',
+ayahP:'Procvičování veršů',ayahPd:'Co následuje, co předchází, který verš do súry nepatří, nebo seřazení veršů.',
+surOrd:'Pořadí súr',surOrdd:'Která súra následuje nebo předchází, nebo seřazení súr.',
+settings:'Nastavení',
+sumLine:(n,ma,tot)=>`<b>${n}</b> z 37 súr · <b>${ma}</b> z ${tot} veršů`,
+strTap:p=>`Celková síla ${p}. Klepnutím zobrazíte podrobnosti.`,
+startTrack:'Začněte cvičit a sledujte svou sílu.',
+chooseSur:'Vyberte súry, které umíte zpaměti',opensSet:'Otevře nastavení.',
+listen:'Poslouchejte.',replay:'▶ Přehrát znovu',qNext:'Co následuje?',qPrev:'Co předchází?',
+qOdd:'Který verš do této súry nepatří?',
+qAr:'Seřaďte tyto verše tak, jak jdou za sebou. Přetažením ≡ je přesunete.',
+qSo:'Seřaďte tyto súry v pořadí, v jakém jsou v Koránu, první nahoře. Přetažením ≡ je přesunete.',
+qOr:(af,h)=>`${af?'Která súra následuje hned po':'Která súra je hned před'}${h?' tou, kterou slyšíte?':':'}`,
+aN:(n,k)=>`${n} · verš ${k}`,sN:n=>`súra ${n}`,
+playOpt:L=>`Přehrát možnost ${L}`,playL:L=>`Přehrát ${L}`,
+back:'← Zpět',
+pill:(ok,n,s)=>`${ok} z ${n} správně${s>1?` · série ${s}`:''}`,
+orExp:(a,x,b,y)=>`${a} je súra ${x} a ${b} je súra ${y}.`,
+correct:'Správně',kOf:(k,n)=>`${k} z ${n} na správném místě`,notQuite:'Ne tak docela. Správná odpověď je zvýrazněna.',
+next:'Další',check:'Zkontrolovat pořadí',
+progress:'Pokrok',
+nyet:'zatím necvičeno',vs:'velmi silné',st:'silné',fair:'průměrné',weak:'slabé',
+oStr:'Celková síla',aPr:'Procvičování veršů',sOr:'Pořadí súr',
+memLine:(n,ma,tot,p)=>`<b>${n}</b> z 37 naučených súr · <b>${ma}</b> z ${tot} veršů (${p})`,
+rowLine:(n,d)=>`${n} zodpovězeno · naposledy ${d}`,
+detHead:(s,name,ay,sel)=>`<b>${s}. ${name}</b> · ${ay} ${pl(ay,'verš','verše','veršů')}${sel?'':' · není v seznamu naučených'}`,
+tapDet:'Klepnutím na súru zobrazíte podrobnosti.',
+selFirst:'Vyberte v Nastavení súry, které umíte zpaměti, a uvidíte svůj pokrok.',
+juz:'Džuz Amma',
+legend:'Horní lišta: procvičování veršů. Dolní lišta: pořadí súr. Plnější a zelenější znamená silnější. Čárkované dlaždice nejsou v seznamu naučených.',
+needs:'Potřebuje procvičit',nwLine:(name,a,o)=>`${name} · verše ${a} · pořadí súr ${o}`,
+foot:'Síla roste se správnými odpověďmi a klesá při chybách. K dosažení 100 % je potřeba asi 6 odpovědí na súru.',
+appear:'Vzhled',theme:'Motiv',th_auto:'Podle telefonu',th_light:'Světlý',th_dark:'Tmavý',
+language:'Jazyk',langName:'Čeština',
+memSur:'Naučené súry',nSel:n=>`vybráno ${n}`,
+memNote:'Používá se v obou kvízech. „Pořadí súr“ zahrnuje také všechny súry mezi nejnižší a nejvyšší vybranou.',
+selAll:'Vybrat vše',clear:'Zrušit výběr',reset:'Obnovit pokrok',resetAgain:'Klepnutím znovu smažete veškerý pokrok',
+credits:()=>`Text: ${LNK('https://tanzil.net','Tanzil.net')}. Zvuk: ${LNK('https://everyayah.com','EveryAyah.com')}.`,
+audErr:'Nepodařilo se načíst zvuk tohoto verše. Zkontrolujte název složky se zvukem.',
+loadErr:`Nepodařilo se načíst ${TEXT_FILE} ze složky aplikace. Soubor musí ležet vedle index.html a být Tanzilovým osmanským textem (Uthmani) s čísly veršů.`,
+sel1:'Vyberte v Nastavení alespoň jednu súru.',sel2:'Vyberte v Nastavení alespoň dvě súry.'
+}};
+const t=(k,...a)=>{const v=D[lang][k]??D.en[k];return typeof v==='function'?v(...a):v};
+const applyLang=()=>{document.documentElement.lang=lang;document.title=t('title')};
+
+
 let au,pb;
 const note=t=>{const n=$('#nt');if(n)n.textContent=t};
 function play(s,k,btn){try{au&&au.pause();pb&&pb.classList.remove('live');pb=btn||null;
  const a=au=new Audio(AUDIO_DIR+pad(s)+pad(k)+'.mp3'),off=()=>{if(au===a&&pb)pb.classList.remove('live')};
  pb&&pb.classList.add('live');a.onended=off;
- a.onerror=()=>{note('Couldn’t load the audio for this ayah. Check the audio folder name.');off()};
+ a.onerror=()=>{note(t('audErr'));off()};
  note('');a.play().catch(off)}catch(e){}}
 
 const norm=s=>s.replace(/[\u0640\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').replace(/\u0671/g,'\u0627');
@@ -149,7 +250,7 @@ async function loadText(){
   if(Object.keys(o).length<37)throw 1;
   for(const s in o)if(o[s][1])o[s][1]=bis(o[s][1]);
   S.text=o}
- catch(e){S.msg=`Couldn’t read ${TEXT_FILE} from the app folder. It must sit next to index.html and be Tanzil’s Uthmani text with verse numbers.`}
+ catch(e){S.msg='loadErr'}
  render()}
 
 function wpick(a,key){const w=a.map(x=>1+3*(miss[key(x)]||0));let r=Math.random()*w.reduce((p,q)=>p+q,0);
@@ -224,45 +325,45 @@ function sumry(){const sel=[...S.sel],tot=AY.reduce((p,q)=>p+q,0),ma=sel.reduce(
  return{n:sel.length,ma,tot,v:(A+O)/2,has:sel.some(s=>T.a[s]||T.o[s])}}
 
 function home(){
- const pm=(v,t)=>`<button class="${S.pm===v?'on':''}" data-a="pm" data-v="${v}">${t}</button>`,
- hint={text:'Arabic text only, no audio.',audio:'Audio only: you hear the question and the answers.',mixed:'Each question is randomly text or audio.'}[S.pm],u=sumry(),
- card=u.n?`<button class="c sum" data-a="view" data-v="prog"><div class="top"><span><b>${u.n}</b> of 37 surahs · <b>${u.ma}</b> of ${u.tot} ayahs</span><i>›</i></div><div class="bar l"><i style="width:${u.v*100}%;background:${col(u.v)}"></i></div><div class="m">${u.has?`Overall strength ${Math.round(u.v*100)}%. Tap for details.`:'Practice to start tracking your strength.'}</div></button>`
- :`<button class="c sum" data-a="view" data-v="setup"><div class="top"><b>Choose the surahs you have memorized</b><i>›</i></div><div class="m">Opens Settings.</div></button>`;
- return `<h1>Juz Amma quiz</h1><p class="m">Practice starting from the middle of a surah, and the order of the surahs.</p>
-${S.msg?`<p class="c">${S.msg}</p>`:''}${card}
-<p class="m">Question style</p><div class="seg">${pm('text','Text only')}${pm('audio','Audio only')}${pm('mixed','Mixed')}</div><p class="m">${hint}</p>
-<button class="big" data-a="go" data-m="ayah" ${S.text?'':'disabled'}><span><b>Ayah practice</b><small>What comes next, what comes before, which ayah doesn’t belong, or put ayahs in order.</small></span><i>›</i></button>
-<button class="big" data-a="go" data-m="ord"><span><b>Surah order</b><small>Which surah comes right before or after, or put surahs in order.</small></span><i>›</i></button>
-<button class="g" data-a="view" data-v="setup">Settings</button>`}
+ const pm=(v,k)=>`<button class="${S.pm===v?'on':''}" data-a="pm" data-v="${v}">${t(k)}</button>`,
+ hint={text:t('hText'),audio:t('hAudio'),mixed:t('hMixed')}[S.pm],u=sumry(),
+ card=u.n?`<button class="c sum" data-a="view" data-v="prog"><div class="top"><span>${t('sumLine',u.n,u.ma,u.tot)}</span><i>›</i></div><div class="bar l"><i style="width:${u.v*100}%;background:${col(u.v)}"></i></div><div class="m">${u.has?t('strTap',PC(Math.round(u.v*100))):t('startTrack')}</div></button>`
+ :`<button class="c sum" data-a="view" data-v="setup"><div class="top"><b>${t('chooseSur')}</b><i>›</i></div><div class="m">${t('opensSet')}</div></button>`;
+ return `<h1>${t('h1')}</h1><p class="m">${t('sub')}</p>
+${S.msg?`<p class="c">${t(S.msg)}</p>`:''}${card}
+<p class="m">${t('qStyle')}</p><div class="seg">${pm('text','tText')}${pm('audio','tAudio')}${pm('mixed','tMixed')}</div><p class="m">${hint}</p>
+<button class="big" data-a="go" data-m="ayah" ${S.text?'':'disabled'}><span><b>${t('ayahP')}</b><small>${t('ayahPd')}</small></span><i>›</i></button>
+<button class="big" data-a="go" data-m="ord"><span><b>${t('surOrd')}</b><small>${t('surOrdd')}</small></span><i>›</i></button>
+<button class="g" data-a="view" data-v="setup">${t('settings')}</button>`}
 
 function promptHTML(){const q=S.q,d=S.ans!=null,rv=!q.aud||d,
- rp=q.p?`<button class="g" data-a="play" data-s="${q.p[0]}" data-k="${q.p[1]}">▶ Replay</button>`:'';
+ rp=q.p?`<button class="g" data-a="play" data-s="${q.p[0]}" data-k="${q.p[1]}">${t('replay')}</button>`:'';
  if(q.t==='nx'||q.t==='pv')
-  return `<div class="c"><div class="m">${NAMES[q.s-78]} · ayah ${q.p[1]}</div>${rv?`<div class="ar">${TX(q.p[0],q.p[1])}</div>`:'<p>Listen.</p>'}${q.aud?rp:''}</div><p class="m">${q.t==='nx'?'What comes next?':'What comes before?'}</p>`;
+  return `<div class="c"><div class="m">${t('aN',NAMES[q.s-78],q.p[1])}</div>${rv?`<div class="ar">${TX(q.p[0],q.p[1])}</div>`:`<p>${t('listen')}</p>`}${q.aud?rp:''}</div><p class="m">${q.t==='nx'?t('qNext'):t('qPrev')}</p>`;
  if(q.t==='od')
-  return `<div class="c"><h2>${NAMES[q.s-78]}</h2><p>Which ayah doesn’t belong in this surah?</p></div>`;
- if(q.t==='ar')return `<div class="c"><h2>${NAMES[q.s-78]}</h2><p>Arrange these ayahs in the order they appear. Drag ≡ to move them.</p></div>`;
- if(q.t==='so')return `<div class="c"><p>Arrange these surahs in the order they appear in the Quran, first at the top. Drag ≡ to move them.</p></div>`;
- return `<div class="c"><div class="m">Which surah comes right ${q.d>0?'after':'before'}${q.aud&&!d?' the one you hear?':':'}</div>${rv?`<h2>${NAMES[q.x-78]}</h2>`:''}${!q.aud&&S.text?`<div class="ar">${S.text[q.x][1]}</div>`:''}${q.aud?rp:''}</div>`}
+  return `<div class="c"><h2>${NAMES[q.s-78]}</h2><p>${t('qOdd')}</p></div>`;
+ if(q.t==='ar')return `<div class="c"><h2>${NAMES[q.s-78]}</h2><p>${t('qAr')}</p></div>`;
+ if(q.t==='so')return `<div class="c"><p>${t('qSo')}</p></div>`;
+ return `<div class="c"><div class="m">${t('qOr',q.d>0,q.aud&&!d)}</div>${rv?`<h2>${NAMES[q.x-78]}</h2>`:''}${!q.aud&&S.text?`<div class="ar">${S.text[q.x][1]}</div>`:''}${q.aud?rp:''}</div>`}
 
 function optHTML(o,i){const q=S.q,d=S.ans!=null,rv=!q.aud||d,ord=q.t==='or',L='ABCD'[i],
  cls=d?(o[0]===q.c[0]&&o[1]===q.c[1]?'ok':i===S.ans?'no':''):'',
- body=(q.aud?`<b>${L}</b> `:'')+(rv?(ord?NAMES[o[0]-78]:`<div class="ar">${TX(o[0],o[1])}</div>`):'')+(d?`<small>${ord?'surah '+o[0]:NAMES[o[0]-78]+' · ayah '+o[1]}</small>`:''),
+ body=(q.aud?`<b>${L}</b> `:'')+(rv?(ord?NAMES[o[0]-78]:`<div class="ar">${TX(o[0],o[1])}</div>`):'')+(d?`<small>${ord?t('sN',o[0]):t('aN',NAMES[o[0]-78],o[1])}</small>`:''),
  b=`<button class="opt ${cls}" data-a="pick" data-i="${i}">${body}</button>`;
- return q.aud?`<div class="row"><button class="g pl" data-a="play" data-s="${o[0]}" data-k="${o[1]}" aria-label="Play option ${L}">▶</button>${b}</div>`:b}
+ return q.aud?`<div class="row"><button class="g pl" data-a="play" data-s="${o[0]}" data-k="${o[1]}" aria-label="${t('playOpt',L)}">▶</button>${b}</div>`:b}
 
 function rowHTML(idx,pos){const q=S.q,o=q.items[idx],d=S.ans!=null,rv=!q.aud||d,so=q.t==='so',L='ABCD'[idx],cls=d?(idx===pos?'ok':'no'):'';
- return `<div class="rw ${cls}" data-i="${idx}">${d?'':'<span class="hd">≡</span>'}${q.aud?`<button class="g pl" data-a="play" data-s="${o[0]}" data-k="${o[1]}" aria-label="Play ${L}">▶</button><b>${L}</b>`:''}<div class="bd">${rv?(so?NAMES[o[0]-78]:`<div class="ar">${TX(o[0],o[1])}</div>`):''}${d?`<small>${so?'surah '+o[0]:NAMES[o[0]-78]+' · ayah '+o[1]}</small>`:''}</div></div>`}
+ return `<div class="rw ${cls}" data-i="${idx}">${d?'':'<span class="hd">≡</span>'}${q.aud?`<button class="g pl" data-a="play" data-s="${o[0]}" data-k="${o[1]}" aria-label="${t('playL',L)}">▶</button><b>${L}</b>`:''}<div class="bd">${rv?(so?NAMES[o[0]-78]:`<div class="ar">${TX(o[0],o[1])}</div>`):''}${d?`<small>${so?t('sN',o[0]):t('aN',NAMES[o[0]-78],o[1])}</small>`:''}</div></div>`}
 
 function quiz(){const q=S.q,d=S.ans!=null;
- let h=`<div class="${S.fresh?'in':''}"><div class="top"><button class="g" data-a="view" data-v="home">← Back</button><span class="pill">${S.ok} of ${S.n} right${S.streak>1?` · streak ${S.streak}`:''}</span></div>`;
+ let h=`<div class="${S.fresh?'in':''}"><div class="top"><button class="g" data-a="view" data-v="home">${t('back')}</button><span class="pill">${t('pill',S.ok,S.n,S.streak)}</span></div>`;
  S.fresh=false;
  h+=promptHTML()+(q.arr?`<div>${q.arr.map((idx,pos)=>rowHTML(idx,pos)).join('')}</div>`:q.opts.map(optHTML).join(''));
- if(d&&q.t==='or')h+=`<p>${NAMES[q.x-78]} is surah ${q.x}, and ${NAMES[q.c[0]-78]} is surah ${q.c[0]}.</p>`;
+ if(d&&q.t==='or')h+=`<p>${t('orExp',NAMES[q.x-78],q.x,NAMES[q.c[0]-78],q.c[0])}</p>`;
  h+='<div class="m" id="nt"></div><div class="act">';
  if(d){const k=q.arr?q.arr.filter((i,p)=>i===p).length:0,o=q.opts&&q.opts[S.ans],ok=q.arr?k===q.arr.length:o[0]===q.c[0]&&o[1]===q.c[1];
-  h+=`<div class="res ${ok?'ok':'no'}">${ok?'Correct':q.arr?`${k} of ${q.arr.length} in the right place`:'Not quite. The right answer is highlighted.'}</div><button class="p" data-a="next">Next</button>`}
- else if(q.arr)h+='<button class="p" data-a="check">Check order</button>';
+  h+=`<div class="res ${ok?'ok':'no'}">${ok?t('correct'):q.arr?t('kOf',k,q.arr.length):t('notQuite')}</div><button class="p" data-a="next">${t('next')}</button>`}
+ else if(q.arr)h+=`<button class="p" data-a="check">${t('check')}</button>`;
  return h+'</div></div>'}
 
 function prog(){
@@ -270,42 +371,44 @@ function prog(){
  A=ma?sel.reduce((p,s)=>p+AY[s-78]*st('a',s),0)/ma:0,
  O=sel.length?sel.reduce((p,s)=>p+st('o',s),0)/sel.length:0,
  has=k=>sel.some(s=>T[k][s]),
- lab=(v,h)=>!h?'not practiced yet':v>=.9?'very strong':v>=.7?'strong':v>=.4?'fair':'weak',
- meter=(t,v,h)=>`<div class="m">${t}: <b>${Math.round(v*100)}%</b> · ${lab(v,h)}</div><div class="bar l"><i style="width:${v*100}%;background:${col(v)}"></i></div>`,
- pct=(k,s)=>T[k][s]?Math.round(st(k,s)*100)+'%':'–',
+ lab=(v,h)=>t(!h?'nyet':v>=.9?'vs':v>=.7?'st':v>=.4?'fair':'weak'),
+ meter=(ti,v,h)=>`<div class="m">${ti}: <b>${PC(Math.round(v*100))}</b> · ${lab(v,h)}</div><div class="bar l"><i style="width:${v*100}%;background:${col(v)}"></i></div>`,
+ pct=(k,s)=>T[k][s]?PC(Math.round(st(k,s)*100)):'–',
  tile=s=>{const a=st('a',s),o=st('o',s);
   return `<button class="tile ${S.sel.has(s)?'':'off'} ${S.det===s?'on':''}" data-a="det" data-s="${s}"><div>${s}</div><div class="bar"><i style="width:${a*100}%;background:${col(a)}"></i></div><div class="bar"><i style="width:${o*100}%;background:${col(o)}"></i></div></button>`},
- row=(k,t,s)=>{const m=T[k][s];return `<p>${t}: ${m?`<b>${pct(k,s)}</b> · ${m.n} answered · last ${new Date(m.t).toLocaleDateString()}`:'not practiced yet'}</p>`},
- det=s=>s?`<div class="c"><b>${s}. ${NAMES[s-78]}</b> · ${AY[s-78]} ayahs${S.sel.has(s)?'':' · not in your memorized list'}${row('a','Ayah practice',s)}${row('o','Surah order',s)}</div>`:'<p class="m">Tap a surah to see its details.</p>',
+ row=(k,ti,s)=>{const m=T[k][s];return `<p>${ti}: ${m?`<b>${pct(k,s)}</b> · ${t('rowLine',m.n,new Date(m.t).toLocaleDateString(lang==='cs'?'cs-CZ':undefined))}`:t('nyet')}</p>`},
+ det=s=>s?`<div class="c">${t('detHead',s,NAMES[s-78],AY[s-78],S.sel.has(s))}${row('a',t('aPr'),s)}${row('o',t('sOr'),s)}</div>`:`<p class="m">${t('tapDet')}</p>`,
  wk=sel.map(s=>[s,(st('a',s)+st('o',s))/2]).sort((p,q)=>p[1]-q[1]).slice(0,5);
- return `<div class="top"><button class="g" data-a="view" data-v="home">← Back</button></div><h1>Progress</h1>
-${sel.length?`<div class="c"><div><b>${sel.length}</b> of 37 surahs memorized · <b>${ma}</b> of ${tot} ayahs (${Math.round(ma/tot*100)}%)</div>
+ return `<div class="top"><button class="g" data-a="view" data-v="home">${t('back')}</button></div><h1>${t('progress')}</h1>
+${sel.length?`<div class="c"><div>${t('memLine',sel.length,ma,tot,PC(Math.round(ma/tot*100)))}</div>
 <div class="bar l"><i style="width:${ma/tot*100}%;background:var(--acc)"></i></div>
-${meter('Overall strength',(A+O)/2,has('a')||has('o'))}${meter('Ayah practice',A,has('a'))}${meter('Surah order',O,has('o'))}</div>`:'<p class="c">Select the surahs you have memorized in Settings to see your progress.</p>'}
-<div class="c"><b>Juz Amma</b><p class="m">Top bar: ayah practice. Bottom bar: surah order. Fuller and greener means stronger. Dashed tiles aren’t in your memorized list.</p>
+${meter(t('oStr'),(A+O)/2,has('a')||has('o'))}${meter(t('aPr'),A,has('a'))}${meter(t('sOr'),O,has('o'))}</div>`:`<p class="c">${t('selFirst')}</p>`}
+<div class="c"><b>${t('juz')}</b><p class="m">${t('legend')}</p>
 <div class="grid">${NAMES.map((n,i)=>tile(i+78)).join('')}</div></div>
 ${det(S.det)}
-${sel.length?`<div class="c"><b>Needs work</b>${wk.map(([s])=>`<div class="m">${NAMES[s-78]} · ayah practice ${pct('a',s)} · surah order ${pct('o',s)}</div>`).join('')}</div>`:''}
-<p class="m">Strength rises with correct answers and drops when you miss. It takes about 6 answers per surah to reach 100%.</p>`}
+${sel.length?`<div class="c"><b>${t('needs')}</b>${wk.map(([s])=>`<div class="m">${t('nwLine',NAMES[s-78],pct('a',s),pct('o',s))}</div>`).join('')}</div>`:''}
+<p class="m">${t('foot')}</p>`}
 
-function setup(){const th={auto:'Follows your phone',light:'Light',dark:'Dark'}[ls.get('th','auto')];
- return `<div class="top"><button class="g" data-a="view" data-v="home">← Back</button></div><h1>Settings</h1>
-<h3>Appearance</h3><div class="c"><button class="sp" data-a="theme"><span>Theme</span><span class="m">${th} ›</span></button></div>
-<h3>Memorized surahs<span class="m">${S.sel.size} selected</span></h3><div class="c"><p class="m">Used by both quizzes. “Surah order” also covers every surah between your lowest and highest selection.</p>
+function setup(){const th=t('th_'+ls.get('th','auto'));
+ return `<div class="top"><button class="g" data-a="view" data-v="home">${t('back')}</button></div><h1>${t('settings')}</h1>
+<h3>${t('appear')}</h3><div class="c"><button class="sp" data-a="theme"><span>${t('theme')}</span><span class="m">${th} ›</span></button></div>
+<h3>${t('language')}</h3><div class="c"><button class="sp" data-a="setlang"><span>${t('language')}</span><span class="m">${t('langName')} ›</span></button></div>
+<h3>${t('memSur')}<span class="m">${t('nSel',S.sel.size)}</span></h3><div class="c"><p class="m">${t('memNote')}</p>
 <div class="chips">${NAMES.map((n,i)=>`<button class="${S.sel.has(i+78)?'on':''}" data-a="chip" data-s="${i+78}">${S.sel.has(i+78)?'✓ ':''}${i+78} ${n}</button>`).join('')}</div>
-<button class="g" data-a="all">Select all</button><button class="g" data-a="none">Clear</button></div>
-<h3>Progress</h3><div class="c"><button class="${S.rs?'no':''}" data-a="reset">${S.rs?'Tap again to erase all progress':'Reset progress'}</button></div>
-<p class="m">Text: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil.net</a>. Audio: <a href="https://everyayah.com" target="_blank" rel="noopener">EveryAyah.com</a>.</p>`}
+<button class="g" data-a="all">${t('selAll')}</button><button class="g" data-a="none">${t('clear')}</button></div>
+<h3>${t('progress')}</h3><div class="c"><button class="${S.rs?'no':''}" data-a="reset">${S.rs?t('resetAgain'):t('reset')}</button></div>
+<p class="m">${t('credits')}</p>`}
 
 function render(){$('#app').innerHTML=S.view==='quiz'?quiz():S.view==='setup'?setup():S.view==='prog'?prog():home()}
 
 const saveSel=()=>ls.set('sel',[...S.sel]);
 const act={
  view(d){S.view=d.v;S.rs=false;render()},
+ setlang(){lang=lang==='en'?'cs':'en';ls.set('lang',lang);applyLang();render()},
  pm(d){S.pm=d.v;ls.set('pm',d.v);render()},
  go(d){S.mode=d.m;S.ok=S.n=S.streak=0;act.next()},
  next(){S.ans=null;S.q=S.mode==='ayah'?ayahQ():surahQ();
-  if(!S.q){S.msg=S.mode==='ayah'?'Select at least one surah in Settings.':'Select at least two surahs in Settings.';S.view='home';render();return}
+  if(!S.q){S.msg=S.mode==='ayah'?'sel1':'sel2';S.view='home';render();return}
   S.q.aud=S.pm==='audio'||(S.pm==='mixed'&&Math.random()<.5);
   S.view='quiz';S.fresh=true;render();if(S.q.aud&&S.q.p)play(S.q.p[0],S.q.p[1],$('#app [data-a="play"]'))},
  play(d,b){play(+d.s,+d.k,b)},
@@ -341,7 +444,7 @@ $('#app').addEventListener('pointerdown',e=>{const h=e.target.closest('.hd');if(
 const syncBar=()=>{const t=ls.get('th','auto'),d=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches),m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?'#072349':'#edf2f1'};
 try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',syncBar)}catch(e){}
 const applyTheme=()=>{const t=ls.get('th','auto');t==='auto'?document.documentElement.removeAttribute('data-theme'):document.documentElement.dataset.theme=t;syncBar()};
-applyTheme();render();loadText();
+applyTheme();applyLang();render();loadText();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
